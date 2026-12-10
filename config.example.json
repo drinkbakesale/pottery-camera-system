@@ -1,0 +1,34 @@
+{
+  "timezone": "America/Boise",
+  "automatic_recording": true,
+  "cameras": [
+    {"id": "cam1", "name": "Camera 1 - Wheel", "serial": "C3501324000001", "enabled": true,
+     "sensitivity": 5.0, "roi": [0.0, 0.0, 1.0, 1.0]},
+    {"id": "cam2", "name": "Camera 2 - Overhead", "serial": "C3501324000002", "enabled": true,
+     "sensitivity": 5.0, "roi": [0.0, 0.0, 1.0, 1.0]},
+    {"id": "cam3", "name": "Camera 3 - Workbench", "serial": "C3501324000003", "enabled": true,
+     "sensitivity": 5.0, "roi": [0.0, 0.0, 1.0, 1.0]}
+  ],
+  "schedule": {
+    "mon": [{"start": "09:00", "end": "17:00"}],
+    "tue": [{"start": "09:00", "end": "17:00"}],
+    "wed": [{"start": "09:00", "end": "17:00"}],
+    "thu": [{"start": "09:00", "end": "17:00"}],
+    "fri": [{"start": "09:00", "end": "17:00"}],
+    "sat": [],
+    "sun": []
+  },
+  "motion": {"sample_fps": 2.0, "analysis_width": 320, "blur_kernel": 5, "min_on_samples": 2, "hold_samples": 2},
+  "clips": {"pre_s": 10, "post_s": 20, "merge_gap_s": 5, "minimum_s": 1, "mode": "copy",
+            "chapter_gap_tolerance_s": 5},
+  "paths": {"state_dir": "state", "ingest_root": "ingest", "backup_root": "backup",
+            "clips_root": "Pottery Content"},
+  "retry": {"max_attempts": 5, "base_s": 30, "max_s": 900},
+  "control": {"poll_interval_s": 1.0, "confirm_polls": 10, "settle_polls": 20, "keep_ready_interval_s": 60,
+              "tick_interval_s": 5, "max_premature_stops": 3, "telemetry_stale_s": 30,
+              "sync_camera_clock": false, "ffmpeg_bin": "ffmpeg", "ffprobe_bin": "ffprobe",
+              "decode_check": "full", "lease_s": 900},
+  "reserve_free_gb": 50,
+  "retention_days": 14,
+  "cleanup_enabled": false
+}

@@ -1,0 +1,24 @@
+[Unit]
+Description=Pottery studio recording system (cameras, ingest, clips, local dashboard)
+After=network-online.target local-fs.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pottery
+Group=pottery
+WorkingDirectory=/var/lib/pottery
+ExecStart=/opt/pottery/venv/bin/pottery serve --config /etc/pottery/config.json
+# Come back after crashes, OOM kills and reboots. Footage safety does not depend on this:
+# every job is persisted in SQLite and revalidated on restart.
+Restart=on-failure
+RestartSec=30
+# SIGTERM stops the dashboard and workers; cameras keep recording on their own SD cards.
+KillSignal=SIGTERM
+TimeoutStopSec=60
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+StandardOutput=append:/var/log/pottery/service.log
+StandardError=append:/var/log/pottery/service.log
+
+[Install]
+WantedBy=multi-user.target

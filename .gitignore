@@ -1,0 +1,22 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+*.mp4
+*.MP4
+*.sqlite
+*.db
+
+# Local deployment data - never commit footage, state or site configuration
+config.json
+state/
+ingest/
+backup/
+Pottery Content/
+validation/
+*.sqlite-wal
+*.sqlite-shm
+*.part
+*.rejected-*
+.pytest_cache/
+*.egg-info/
